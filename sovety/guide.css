@@ -1,7 +1,7 @@
 :root{--ink:#173342;--teal:#08677c;--ice:#dff3f8;--lemon:#fff06b;--muted:#455f6b;--line:#b8d4db;--ease:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box}
 body,h1,h2,p,ol,figure{margin:0}
-body{background:var(--ice);font:400 18px/1.53 Onest,Arial,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+body{background:var(--ice);font:400 18px/1.53 Onest,OnestRuble,Arial,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
 h1,h2{font:800 clamp(38px,4.2vw,68px)/1.07 Inter,Arial,sans-serif;letter-spacing:-.043em;text-wrap:balance;overflow-wrap:break-word}
 h2{font-size:clamp(28px,2.7vw,42px);line-height:1.12}
 a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px;text-decoration-skip-ink:auto}
