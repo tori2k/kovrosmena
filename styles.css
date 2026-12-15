@@ -1,5 +1,3 @@
-@font-face{font-family:Onest;src:url('assets/Onest.woff2') format('woff2');font-weight:100 900;font-display:swap}
-@font-face{font-family:Inter;src:url('assets/Inter-ExtraBold.ttf') format('truetype');font-weight:800;font-display:swap}
 :root{--paper:#dff3f8;--white:#fff;--ink:#173342;--muted:#4c6975;--accent:#087e94;--accent-ink:#08677c;--yellow:#fff06b;--line:#17334226;--ease:cubic-bezier(.2,.8,.2,1);--gutter:6%}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:105px}
