@@ -1,0 +1,44 @@
+name: Publish Kovrosmena
+'on':
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.repository == 'tori2k/kovrosmena' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Prepare public files
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+        run: |
+          set -euo pipefail
+          mkdir _site
+          git archive HEAD assets app.js index.html sitemap.xml sovety styles.css 'google*.html' | tar -xf - -C _site
+          if [[ -n "$INDEXNOW_KEY" ]]; then
+            [[ "$INDEXNOW_KEY" =~ ^[a-f0-9]{32}$ ]]
+            printf '%s' "$INDEXNOW_KEY" > "_site/$INDEXNOW_KEY.txt"
+          fi
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
